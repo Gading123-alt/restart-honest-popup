@@ -1,19 +1,19 @@
-"""Writes the honest restart popup to the output entry file."""
-
 import os
 
 LINE = (
-    "Restart required to install updates - the update is a new icon. "
-    "Your unsaved thesis, 40 tabs, 3% battery and 9:00 a.m. deadline "
-    "were not consulted. [Restart now] [Also restart, but slower]"
+    "Restart in 10 minutes to move the Settings icon 4 pixels. Your 47 "
+    "unsaved tabs, half-written email, and 9:30 call were not consulted. "
+    "Snooze is decorative. It has been since 2019."
 )
 
 
-def main() -> None:
+def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(LINE)
+    os.chmod(path, 0o644)
 
 
 if __name__ == "__main__":
